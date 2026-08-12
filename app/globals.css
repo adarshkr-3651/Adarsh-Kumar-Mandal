@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* 1. Dark Mode (Active when html does NOT have .light) */
+html:not(.light),
+html.dark,
+body.dark,
+[data-theme="dark"] {
+  --bg-color: #05070e;
+  --fg-color: #f8fafc;
+  --card-color: rgba(11, 15, 25, 0.85);
+  --card-border-color: rgba(255, 255, 255, 0.1);
+  --nav-color: rgba(5, 7, 14, 0.85);
+  --nav-border-color: rgba(255, 255, 255, 0.1);
+  --nav-pill-color: rgba(15, 23, 42, 0.8);
+  --text-pri: #f8fafc;
+  --text-sec: #cbd5e1;
+  --text-mut: #94a3b8;
+  --badge-bg-color: #0f172a;
+  --badge-border-color: #1e293b;
+  --box-subtle-color: rgba(15, 23, 42, 0.6);
+  color-scheme: dark;
+}
+
+/* 2. Light Mode (Active when html has .light or data-theme="light") */
+html.light,
+body.light,
+[data-theme="light"] {
+  --bg-color: #f8fafc !important;
+  --fg-color: #0f172a !important;
+  --card-color: #ffffff !important;
+  --card-border-color: #cbd5e1 !important;
+  --nav-color: rgba(255, 255, 255, 0.95) !important;
+  --nav-border-color: #cbd5e1 !important;
+  --nav-pill-color: #f1f5f9 !important;
+  --text-pri: #0f172a !important;
+  --text-sec: #334155 !important;
+  --text-mut: #64748b !important;
+  --badge-bg-color: #ffffff !important;
+  --badge-border-color: #cbd5e1 !important;
+  --box-subtle-color: #f1f5f9 !important;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Explicit theme classes */
+.theme-container {
+  background-color: var(--bg-color) !important;
+  color: var(--fg-color) !important;
+}
+
+html.light body, body.light, [data-theme="light"] body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html:not(.light) body, body.dark, [data-theme="dark"] body {
+  background-color: #05070e !important;
+  color: #f8fafc !important;
+}
+
+.glass-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.light .glass-card, body.light .glass-card, [data-theme="light"] .glass-card {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+html:not(.light) .glass-card, body.dark .glass-card, [data-theme="dark"] .glass-card {
+  background-color: rgba(11, 15, 25, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.glass-card:hover {
+  border-color: rgba(139, 92, 246, 0.5) !important;
+  box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.2);
+}
+
+.glass-nav {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+html.light .glass-nav, body.light .glass-nav, [data-theme="light"] .glass-nav {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+}
+
+html:not(.light) .glass-nav, body.dark .glass-nav, [data-theme="dark"] .glass-nav {
+  background-color: rgba(5, 7, 14, 0.85) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.light .gradient-text, body.light .gradient-text, [data-theme="light"] .gradient-text {
+  background: linear-gradient(135deg, #6d28d9 0%, #1d4ed8 50%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-alt {
+  background: linear-gradient(135deg, #f472b6 0%, #c084fc 50%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.light .gradient-text-alt, body.light .gradient-text-alt, [data-theme="light"] .gradient-text-alt {
+  background: linear-gradient(135deg, #be185d 0%, #7e22ce 50%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+html.light .bg-grid-pattern, body.light .bg-grid-pattern, [data-theme="light"] .bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+/* Pulse Glow Animation */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 6s ease-in-out infinite;
+}
