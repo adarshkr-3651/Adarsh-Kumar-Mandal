@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { PROFILE } from "@/data/profile";
 import { Search, FileText, Menu, X, Sparkles, Code2 } from "lucide-react";
@@ -44,9 +45,9 @@ export function Navbar({ onOpenCommandMenu, onOpenResume }: NavbarProps) {
           href="#"
           className="flex items-center gap-3 group"
         >
-          <div className="relative w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 via-blue-600 to-cyan-400 p-[1px] shadow-lg shadow-purple-600/30 group-hover:scale-105 transition-transform duration-300">
-            <div className="w-full h-full bg-[var(--badge-bg)] rounded-[11px] flex items-center justify-center font-mono font-bold text-xs text-[var(--text-primary)]">
-              AM
+          <div className="relative w-9 h-9 rounded-full bg-gradient-to-tr from-purple-600 via-blue-600 to-cyan-400 p-[2px] shadow-lg shadow-purple-600/30 group-hover:scale-105 transition-transform duration-300">
+            <div className="w-full h-full relative overflow-hidden rounded-full">
+              <Image src="/profile.jpg" alt="AM" fill className="object-cover" />
             </div>
           </div>
           <div>
