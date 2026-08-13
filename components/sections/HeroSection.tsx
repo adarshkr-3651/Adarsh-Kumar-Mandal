@@ -23,7 +23,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
   }, []);
 
   return (
-    <section className="relative min-h-screen pt-32 sm:pt-36 lg:pt-40 pb-20 flex items-center justify-center overflow-hidden">
+    <section className="relative pt-28 sm:pt-32 lg:pt-36 pb-16 flex items-center justify-center overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
