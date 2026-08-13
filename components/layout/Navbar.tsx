@@ -47,7 +47,7 @@ export function Navbar({ onOpenCommandMenu, onOpenResume }: NavbarProps) {
         >
           <div className="relative w-9 h-9 rounded-full bg-gradient-to-tr from-purple-600 via-blue-600 to-cyan-400 p-[2px] shadow-lg shadow-purple-600/30 group-hover:scale-105 transition-transform duration-300">
             <div className="w-full h-full relative overflow-hidden rounded-full">
-              <Image src="/profile.jpg" alt="AM" fill className="object-cover" />
+              <Image src="/profile circle.jpg" alt="AM" fill className="object-cover" />
             </div>
           </div>
           <div>
